@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mastery Support</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#F6F1F7; --card:#FFFFFF; --fg:#241C3D; --muted:#6B6285; --rule:#E2D9EA; --accent:#5A4796; --btn:#4A3B7C; --on:#FFE9B8 }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171228; --card:#211A38; --fg:#F2ECFA; --muted:#AAA0C6; --rule:#352B55; --accent:#FFD08A; --btn:#FFD08A; --on:#2A1F4A; color-scheme:dark } }
+  [hidden] { display:none !important }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system,'Segoe UI',Roboto,sans-serif; padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px)) }
+  main { max-width:660px; margin:0 auto; padding:36px 0 64px }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:28px }
+  header img { width:56px; height:56px; border-radius:13px }
+  header b { font-size:22px; flex:1 }
+  h1 { font-size:clamp(28px,6vw,38px); line-height:1.15; letter-spacing:-.02em; margin:0 0 6px }
+  h2 { font-size:20px; line-height:1.3; margin:30px 0 6px }
+  p { margin:0 0 10px } ul { margin:0; padding-inline-start:20px }
+  .muted { color:var(--muted) }
+  .sum { background:var(--card); border:1px solid var(--rule); border-radius:18px; padding:16px 20px; margin-top:20px }
+  a { color:var(--accent) }
+  .btn { display:inline-block; background:var(--btn); color:var(--on); font-weight:700; text-decoration:none; border-radius:14px; padding:12px 20px }
+  .tabs button { font:600 15px inherit; font-family:inherit; color:var(--fg); background:none; border:1px solid var(--rule); border-radius:12px; padding:8px 12px; cursor:pointer }
+  .tabs button[aria-pressed=true] { background:var(--btn); color:var(--on); border-color:var(--btn) }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.png" alt=""><b>Mastery</b><span class="tabs"><button lang="en">English</button> <button lang="ru">Русский</button></span></header>
+<article lang="en">
+<h1>Support</h1><p>Found a bug, have a question or an idea? Open an issue on GitHub, and we will reply there. Issues are public, so please leave out personal details.</p><p><a class="btn" href="https://github.com/troja1297/mastery/issues/new">Contact support</a></p>
+<h2>Move to a new iPhone</h2>
+<p>Turn on iCloud sync in Settings on the old iPhone and wait until it finishes. Install Mastery on the new one with the same Apple Account and turn sync on there. Reminders are not transferred yet, so set them again.</p>
+<h2>Restore purchases</h2>
+<p>Open Mastery Plus and tap “Restore purchases”. Use the same Apple Account you bought with.</p>
+<h2>Cancel a subscription</h2>
+<p>On your iPhone, open Settings, tap your name, then Subscriptions.</p>
+<h2>Privacy</h2><p><a href="privacy.html#en">Privacy Policy</a></p>
+</article>
+<article lang="ru" hidden>
+<h1>Поддержка</h1><p>Нашли ошибку, есть вопрос или идея? Создайте обращение на GitHub, ответим там. Обращения видны всем, поэтому не пишите в них личных данных.</p><p><a class="btn" href="https://github.com/troja1297/mastery/issues/new">Написать в поддержку</a></p>
+<h2>Переезд на новый iPhone</h2>
+<p>Включите обмен через iCloud в настройках Mastery на старом iPhone и дождитесь его окончания. Установите Mastery на новый с тем же аккаунтом Apple и включите обмен там. Напоминания пока не переносятся, их нужно поставить заново.</p>
+<h2>Вернуть покупки</h2>
+<p>Откройте Mastery Plus и нажмите «Восстановить покупки». Аккаунт Apple должен быть тот же, с которого вы покупали.</p>
+<h2>Отменить подписку</h2>
+<p>На iPhone откройте «Настройки», нажмите на своё имя, затем «Подписки».</p>
+<h2>Конфиденциальность</h2><p><a href="privacy.html#ru">Политика конфиденциальности</a></p>
+</article>
+</main>
+<script>
+  const show = (l) => { document.documentElement.lang = l; document.querySelectorAll('article').forEach((a) => { a.hidden = a.lang !== l; }); document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-pressed', b.lang === l)); };
+  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.lang); show(b.lang); }));
+  const from = () => show(/^#(en|ru)$/.test(location.hash) ? location.hash.slice(1) : (navigator.language || '').startsWith('ru') ? 'ru' : 'en');
+  addEventListener('hashchange', from); from();
+</script>
+</body>
+</html>
